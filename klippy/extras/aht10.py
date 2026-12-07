@@ -129,13 +129,10 @@ class AHTBase:
 
         # Parse humidity: 20 bits starting at data[1]
         hum_raw = ((data[1] << 16) | (data[2] << 8) | data[3]) >> 4
-        self.humidity = int(hum_raw * 100 / 1048576)
+        humidity = (hum_raw * 100.0) / 1048576.0
 
         # Clamp humidity
-        if (self.humidity > 100):
-            self.humidity = 100
-        elif (self.humidity < 0):
-            self.humidity = 0
+        self.humidity = min(100.0, max(0.0, humidity))
 
         return True
 
